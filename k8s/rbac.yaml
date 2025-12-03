@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ecommerce-sa
+  namespace: ecommerce
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ecommerce-role
+  namespace: ecommerce
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ecommerce-binding
+  namespace: ecommerce
+subjects:
+  - kind: ServiceAccount
+    name: ecommerce-sa
+    namespace: ecommerce
+roleRef:
+  kind: Role
+  name: ecommerce-role
+  apiGroup: rbac.authorization.k8s.io
